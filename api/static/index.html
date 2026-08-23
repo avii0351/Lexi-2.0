@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lecture Search — Padho with Pratyush</title>
+  <meta name="description" content="Ask any DSA question and jump to the exact second it was explained." />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127891;</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F3F3;
+      --bg-card: #FFFFFF;
+      --accent: #B9FF66;
+      /* Neo-Brutalist Lime Green */
+      --accent-dim: #E4FFBC;
+      --dark: #191A23;
+      /* High-contrast Black */
+      --border: 2px solid #191A23;
+      --shadow: 4px 4px 0px #191A23;
+      --shadow-hover: 6px 6px 0px #191A23;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --text: #191A23;
+      --text-dim: #555555;
+      --text-faint: #888888;
+      --green: #3fb950;
+      --amber: #d9a441;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- header ---------- */
+    header {
+      background: #FFFFFF;
+      border-bottom: var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .header-text-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dark);
+      margin-bottom: 18px;
+    }
+
+    .brand svg {
+      flex: none;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4.5vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--dark);
+    }
+
+    h1 em {
+      font-style: normal;
+      background: var(--accent);
+      padding: 0 8px;
+      border-radius: 6px;
+      border: var(--border);
+      display: inline-block;
+      transform: rotate(-1.5deg);
+    }
+
+    .tagline {
+      margin: 20px 0 0;
+      color: var(--text-dim);
+      font-size: 15.5px;
+      max-width: 680px;
+      line-height: 1.6;
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .stat-card {
+      background: #FFFFFF;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      padding: 6px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 2px 2px 0px var(--dark);
+      color: var(--dark);
+    }
+
+    .stat-card b {
+      color: var(--dark);
+      font-weight: 800;
+      font-size: 14.5px;
+    }
+
+    .header-illustration-col {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-illustration {
+      width: 200px;
+      height: 200px;
+    }
+
+    @media (max-width: 900px) {
+      .header-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 30px 20px;
+      }
+
+      .header-text-col {
+        align-items: center;
+      }
+
+      .brand {
+        justify-content: center;
+      }
+
+      .stats {
+        justify-content: center;
+      }
+
+      .header-illustration-col {
+        display: none;
+      }
+    }
+
+    /* ---------- layout ---------- */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 36px;
+      align-items: start;
+    }
+
+    @media (max-width: 940px) {
+      main {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 30px 20px 60px;
+      }
+
+      .player-col {
+        order: -1;
+      }
+    }
+
+    /* ---------- search ---------- */
+    .search {
+      display: flex;
+      gap: 10px;
+      background: #FFFFFF;
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 8px 8px 8px 18px;
+      box-shadow: var(--shadow);
+      transition: transform .12s, box-shadow .12s;
+    }
+
+    .search:focus-within {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .search svg {
+      flex: none;
+      align-self: center;
+      color: var(--dark);
+    }
+
+    input[type=text] {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 0;
+      border: 0;
+      background: transparent;
+      color: var(--dark);
+      font: inherit;
+      font-weight: 500;
+    }
+
+    input[type=text]:focus {
+      outline: none;
+    }
+
+    input[type=text]::placeholder {
+      color: var(--text-faint);
+    }
+
+    button.ask {
+      flex: none;
+      padding: 10px 22px;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--dark);
+      color: #FFFFFF;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--accent);
+      transition: transform .1s, box-shadow .1s;
+    }
+
+    button.ask:hover:not(:disabled) {
+      background: #2D303E;
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--accent);
+    }
+
+    button.ask:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--accent);
+    }
+
+    button.ask:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    /* ---------- example chips ---------- */
+    .examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      border: var(--border);
+      background: #FFFFFF;
+      color: var(--dark);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 550;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--dark);
+      transition: all .12s;
+    }
+
+    .chip:hover {
+      background: var(--accent);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--dark);
+    }
+
+    .chip:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--dark);
+    }
+
+    /* ---------- answer / summary ---------- */
+    .label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dark);
+      background: var(--accent);
+      border: var(--border);
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 6px;
+      margin: 40px 0 16px;
+    }
+
+    .answer {
+      background: #FFFFFF;
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+      white-space: pre-wrap;
+      font-size: 15.5px;
+      line-height: 1.7;
+      margin-top: 16px;
+      position: relative;
+    }
+
+    .answer::before {
+      content: "AI Summary";
+      position: absolute;
+      top: -12px;
+      left: 16px;
+      background: var(--dark);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 10px;
+      border-radius: 5px;
+      border: 1.5px solid var(--dark);
+    }
+
+    .answer.refused {
+      background: #FFF8E7;
+    }
+
+    .answer.refused::before {
+      content: "Note";
+      background: var(--amber);
+    }
+
+    .answer.idle {
+      color: var(--text-dim);
+    }
+
+    .refusal-note {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: var(--border);
+      font-size: 13px;
+      color: var(--text-dim);
+      white-space: normal;
+    }
+
+    .cite {
+      display: inline-flex;
+      align-items: center;
+      background: var(--dark);
+      color: #FFFFFF;
+      border-radius: 6px;
+      padding: 1px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      vertical-align: 2px;
+      margin: 0 3px;
+      transition: all .12s;
+    }
+
+    .cite:hover {
+      background: var(--accent);
+      color: var(--dark);
+      transform: translateY(-1px);
+    }
+
+    /* ---------- results cards ---------- */
+    .empty-state {
+      background: #FFFFFF;
+      border: 2px dashed var(--dark);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      color: var(--text-dim);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .result {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      gap: 6px 14px;
+      width: 100%;
+      text-align: left;
+      background: #FFFFFF;
+      border: var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      padding-right: 48px;
+      /* Space for the interactive arrow */
+      margin-bottom: 14px;
+      color: var(--dark);
+      font: inherit;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      position: relative;
+      transition: all .15s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .result:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .result.active {
+      background: var(--accent);
+      transform: translate(-3px, -3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .result .n {
+      grid-row: 1;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      background: var(--dark);
+      color: #FFFFFF;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .result.active .n {
+      background: #FFFFFF;
+      color: var(--dark);
+      border: 1.5px solid var(--dark);
+    }
+
+    .result .title {
+      grid-row: 1;
+      font-size: 15px;
+      font-weight: 750;
+      align-self: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .result .at {
+      grid-row: 1;
+      font-variant-numeric: tabular-nums;
+      background: var(--accent-dim);
+      color: var(--dark);
+      border: var(--border);
+      border-radius: 8px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      align-self: center;
+    }
+
+    .result.active .at {
+      background: #FFFFFF;
+    }
+
+    .result .preview {
+      grid-column: 2 / 4;
+      grid-row: 2;
+      color: var(--text-dim);
+      font-size: 13.5px;
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Neo-brutalist circle arrow */
+    .result::after {
+      content: "→";
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-45deg);
+      width: 24px;
+      height: 24px;
+      background: var(--dark);
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      transition: all .15s;
+    }
+
+    .result:hover::after {
+      background: var(--accent);
+      color: var(--dark);
+      transform: translateY(-50%) rotate(0deg);
+    }
+
+    .result.active::after {
+      background: #FFFFFF;
+      color: var(--dark);
+      transform: translateY(-50%) rotate(0deg);
+    }
+
+    .weak-note {
+      background: #FFF8E7;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      color: var(--dark);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+
+    /* ---------- player ---------- */
+    .player-col {
+      position: sticky;
+      top: 24px;
+    }
+
+    #playerWrap {
+      background: #FFFFFF;
+      border: var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    #playerBox {
+      aspect-ratio: 16/9;
+      background: #000;
+    }
+
+    #playerBox iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .placeholder {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      gap: 14px;
+      padding: 30px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 14px;
+    }
+
+    .placeholder .big {
+      font-size: 40px;
+      color: var(--dark);
+    }
+
+    #nowPlaying {
+      padding: 16px 20px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--dark);
+      border-top: var(--border);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #nowPlaying .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--text-faint);
+      flex: none;
+      border: 1.5px solid var(--dark);
+    }
+
+    #nowPlaying.live .dot {
+      background: #3fb950;
+      box-shadow: 0 0 6px #3fb950;
+    }
+
+    /* ---------- AI Summary Button ---------- */
+    button.explain {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding: 12px 22px;
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px var(--dark);
+      transition: all .12s;
+    }
+
+    button.explain:hover:not(:disabled) {
+      background: var(--accent);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--dark);
+    }
+
+    button.explain:active:not(:disabled) {
+      transform: translate(1px, 1px);
+      box-shadow: 2px 2px 0px var(--dark);
+    }
+
+    button.explain:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    /* ---------- loading shimmer ---------- */
+    .shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.05), transparent);
+      animation: sweep 1.3s infinite;
+    }
+
+    @keyframes sweep {
+      to {
+        transform: translateX(100%);
+      }
+    }
+
+    .skel {
+      height: 16px;
+      border-radius: var(--radius-sm);
+      background: #E0E0E0;
+      border: 1.5px solid var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .skel:last-child {
+      width: 62%;
+      margin-bottom: 0;
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      border-top: var(--border);
+      padding: 30px 24px;
+      text-align: center;
+      background: #FFFFFF;
+      color: var(--text-dim);
+      font-size: 14px;
+      font-weight: 550;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="header-text-col">
+        <div class="brand">
+          <svg class="star-logo" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"
+            style="width: 20px; height: 20px; color: var(--dark);">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" stroke="var(--dark)"
+              stroke-width="1.5" />
+          </svg>
+          <span>Lexi</span>
+        </div>
+        <h1>Find the exact second I explained <em>anything.</em></h1>
+        <p class="tagline">
+          Ask any DSA doubt in Hinglish or English. You get an answer built only from what
+          was actually said in the lectures — and links that jump straight to that moment.
+        </p>
+        <div class="stats">
+          <div class="stat-card"><b id="statLectures">—</b> lectures</div>
+          <div class="stat-card"><b id="statHours">—</b> hours indexed</div>
+          <div class="stat-card"><b id="statChunks">—</b> searchable moments</div>
+        </div>
+      </div>
+      <div class="header-illustration-col">
+        <!-- MegaPhone Illustration -->
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-illustration">
+          <path d="M160 30 L165 45 L180 50 L165 55 L160 70 L155 55 L140 50 L155 45 Z" fill="#B9FF66" stroke="#191A23"
+            stroke-width="2" />
+          <path d="M30 140 L33 150 L43 153 L33 156 L30 166 L27 156 L17 153 L27 150 Z" fill="#191A23" />
+          <circle cx="170" cy="130" r="8" fill="#191A23" />
+          <circle cx="40" cy="40" r="12" fill="#B9FF66" stroke="#191A23" stroke-width="2" />
+          <g transform="translate(35, 45) rotate(-15)">
+            <rect x="35" y="80" width="15" height="35" rx="4" fill="#FFFFFF" stroke="#191A23" stroke-width="2.5"
+              transform="rotate(10 35 80)" />
+            <path d="M20 50 L50 50 L45 85 L25 85 Z" fill="#191A23" stroke="#191A23" stroke-width="2.5" />
+            <path d="M50 50 L110 25 L110 110 L50 85 Z" fill="#B9FF66" stroke="#191A23" stroke-width="2.5" />
+            <ellipse cx="110" cy="67" rx="10" ry="42" fill="#FFFFFF" stroke="#191A23" stroke-width="2.5" />
+            <path d="M135 40 Q145 67 135 95" stroke="#191A23" stroke-width="3" stroke-linecap="round" />
+            <path d="M148 25 Q163 67 148 110" stroke="#191A23" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <form id="askForm">
+        <div class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input id="q" type="text" maxlength="500" autocomplete="off" autofocus
+            placeholder="memoization aur tabulation ka difference kahan explain kiya hai?" />
+          <button class="ask" id="askBtn" type="submit">Ask</button>
+        </div>
+      </form>
+
+      <div class="examples" id="examples"></div>
+
+      <div class="label" id="resultsLabel">Where this was explained</div>
+      <div id="results" class="empty-state">
+        Ask a question and the exact moments appear here. Click any one to play it.
+      </div>
+
+      <div id="explainWrap" hidden>
+        <button class="explain" id="explainBtn" type="button">
+          <span>✨</span> Summarise these in one paragraph
+        </button>
+        <div id="answer" hidden></div>
+      </div>
+    </section>
+
+    <section class="player-col">
+      <div id="playerWrap">
+        <div id="playerBox">
+          <div class="placeholder">
+            <div class="big">▶</div>
+            <div>Click any timestamp and the lecture starts playing here,<br>at that exact second.</div>
+          </div>
+        </div>
+        <div id="nowPlaying"><span class="dot"></span><span id="nowText">No lecture loaded</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Answers come only from the lectures. If a topic wasn't covered, it says so rather than guessing.
+  </footer>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    const EXAMPLES = [
+      "memoization aur tabulation ka difference",
+      "sliding window kab use kare",
+      "number of islands kaise solve kare",
+      "dijkstra kaise kaam karta hai",
+      "aggressive cows problem",
+      "recursion ka template",
+    ];
+
+    const $ = (id) => document.getElementById(id);
+    const form = $("askForm"), input = $("q"), askBtn = $("askBtn");
+    const resultsEl = $("results");
+    const nowText = $("nowText"), nowPlaying = $("nowPlaying");
+
+    // ---------- stats ----------
+    fetch("/meta").then(r => r.json()).then(m => {
+      $("statLectures").textContent = m.lectures;
+      $("statHours").textContent = m.hours;
+    }).catch(() => { });
+    fetch("/stats").then(r => r.json()).then(s => {
+      $("statChunks").textContent = (s.chunks || 0).toLocaleString();
+    }).catch(() => { });
+
+    // ---------- example chips ----------
+    EXAMPLES.forEach(text => {
+      const b = document.createElement("button");
+      b.className = "chip"; b.type = "button"; b.textContent = text;
+      b.onclick = () => { input.value = text; form.requestSubmit(); };
+      $("examples").appendChild(b);
+    });
+
+    // ---------- YouTube player ----------
+    let player = null;          // created lazily, on the first jump
+    let apiReady = false;       // the IFrame API script has loaded
+    let apiBlocked = false;     // ...or an extension stopped it arriving
+    let pending = null;         // a jump requested before either was true
+    let currentVideo = null;
+
+    // The API calls this global itself once it has loaded.
+    function onYouTubeIframeAPIReady() {
+      apiReady = true;
+      if (pending) { const p = pending; pending = null; jump(p.v, p.s, p.t, p.el); }
+    }
+
+    // Ad and privacy blockers commonly block youtube.com/iframe_api outright. If
+    // it has not arrived after a few seconds, say so instead of silently queuing
+    // clicks that will never fire.
+    setTimeout(() => {
+      if (!apiReady) {
+        apiBlocked = true;
+        nowText.textContent = "YouTube player blocked — timestamps still open on YouTube.";
+        if (pending) { const p = pending; pending = null; openOnYouTube(p.v, p.s); }
+      }
+    }, 6000);
+
+    function openOnYouTube(videoId, seconds) {
+      window.open(`https://www.youtube.com/watch?v=${videoId}&t=${Math.floor(seconds)}s`, "_blank", "noopener");
+    }
+
+    function jump(videoId, seconds, title, el) {
+      // Queue until the API script is in. It loads from youtube.com, so on a slow
+      // connection the first click can easily beat it.
+      if (apiBlocked) { openOnYouTube(videoId, seconds); return; }
+      if (!apiReady) { pending = { v: videoId, s: seconds, t: title, el }; return; }
+
+      if (!player) {
+        // Create the player WITH the video. Constructing an empty YT.Player builds
+        // an iframe pointing at an invalid embed URL, and every later
+        // loadVideoById on it fails silently.
+        player = new YT.Player("playerBox", {
+          videoId: videoId,
+          playerVars: { rel: 0, modestbranding: 1, playsinline: 1, start: Math.floor(seconds), autoplay: 1 },
+          events: {
+            onReady: (e) => e.target.playVideo(),
+            onError: (e) => showPlayerError(videoId, seconds, e.data),
+          },
+        });
+        currentVideo = videoId;
+      } else if (currentVideo === videoId) {
+        player.seekTo(seconds, true);       // same lecture: instant in-page seek
+        player.playVideo();
+      } else {
+        player.loadVideoById({ videoId: videoId, startSeconds: seconds });
+        currentVideo = videoId;
+      }
+
+      nowText.textContent = `${title} — ${fmt(seconds)}`;
+      nowPlaying.classList.add("live");
+      document.querySelectorAll(".result.active").forEach(n => n.classList.remove("active"));
+      if (el) el.classList.add("active");
+      if (window.innerWidth <= 940) {
+        document.getElementById("playerWrap").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    // Embedding can be blocked per-video, and extensions block the iframe outright.
+    // Either way, give the viewer a working link rather than a dead black box.
+    function showPlayerError(videoId, seconds, code) {
+      const url = `https://www.youtube.com/watch?v=${videoId}&t=${Math.floor(seconds)}s`;
+      nowText.innerHTML = `Can't play here (error ${code}). `
+        + `<a href="${url}" target="_blank" rel="noopener" style="color:var(--accent)">Open on YouTube ↗</a>`;
+      nowPlaying.classList.remove("live");
+    }
+
+    function fmt(t) {
+      t = Math.max(0, Math.floor(t));
+      const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
+      const mm = String(m).padStart(2, "0"), ss = String(s).padStart(2, "0");
+      return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+    }
+
+    // ---------- search (no LLM: instant, free, unlimited) ----------
+    let lastQuery = "";
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const question = input.value.trim();
+      if (!question) return;
+      lastQuery = question;
+
+      askBtn.disabled = true; askBtn.textContent = "…";
+      $("explainWrap").hidden = true;
+      $("answer").hidden = true;
+      resultsEl.className = "shimmer";
+      resultsEl.innerHTML = '<div class="skel" style="height:58px"></div>'
+        + '<div class="skel" style="height:58px"></div>'
+        + '<div class="skel" style="height:58px"></div>';
+
+      try {
+        const res = await fetch("/search", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || `Something went wrong (${res.status})`);
+        renderResults(data);
+      } catch (err) {
+        resultsEl.className = "empty-state";
+        resultsEl.textContent = String(err.message || err);
+      } finally {
+        askBtn.disabled = false; askBtn.textContent = "Ask";
+      }
+    });
+
+    function renderResults(data) {
+      const results = data.results || [];
+      resultsEl.className = "";
+      resultsEl.innerHTML = "";
+
+      if (!results.length) {
+        resultsEl.className = "empty-state";
+        resultsEl.textContent = "Nothing in the lectures matches this. It probably isn't covered in the DSA series.";
+        return;
+      }
+
+      // Weak top match: show the results anyway, but say so. A ranked list the
+      // student can dismiss at a glance beats a confident wrong sentence.
+      if (!data.confident) {
+        const note = document.createElement("div");
+        note.className = "weak-note";
+        note.textContent = "No strong match — these are the closest moments, but this topic may not be covered directly.";
+        resultsEl.appendChild(note);
+      }
+
+      results.forEach((r, i) => {
+        const b = document.createElement("button");
+        b.className = "result"; b.type = "button";
+        b.innerHTML = `<span class="n">${i + 1}</span><span class="title"></span>`
+          + `<span class="at">${r.timestamp}</span><span class="preview"></span>`;
+        b.querySelector(".title").textContent = r.title;
+        b.querySelector(".preview").textContent = r.preview;
+        b.onclick = () => jump(r.video_id, r.start_sec, r.title, b);
+        resultsEl.appendChild(b);
+      });
+
+      // Autoplay the best match so the page does something immediately.
+      jump(results[0].video_id, results[0].start_sec, results[0].title, resultsEl.querySelector(".result"));
+
+      $("explainWrap").hidden = false;
+      $("explainBtn").disabled = false;
+      $("explainBtn").innerHTML = "<span>✨</span> Summarise these in one paragraph";
+    }
+
+    // ---------- optional AI summary ----------
+    $("explainBtn").addEventListener("click", async () => {
+      const btn = $("explainBtn"), answerEl = $("answer");
+      btn.disabled = true; btn.innerHTML = "<span>✨</span> Writing…";
+      answerEl.hidden = false;
+      answerEl.className = "answer idle shimmer";
+      answerEl.innerHTML = '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+
+      try {
+        const res = await fetch("/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: lastQuery })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || `Error ${res.status}`);
+        renderAnswer(data);
+        btn.hidden = true;
+      } catch (err) {
+        answerEl.className = "answer refused";
+        answerEl.textContent = String(err.message || err);
+        btn.disabled = false;
+        btn.innerHTML = "<span>✨</span> Try again";
+      }
+    });
+
+    function renderAnswer(result) {
+      const answerEl = $("answer");
+      const citations = result.citations || [];
+      answerEl.className = "answer" + (result.grounded ? "" : " refused");
+      answerEl.innerHTML = "";
+
+      result.answer.split(/(\[\d+\])/g).forEach(part => {
+        const m = part.match(/^\[(\d+)\]$/);
+        const c = m ? citations[Number(m[1]) - 1] : null;
+        if (c) {
+          const span = document.createElement("span");
+          span.className = "cite";
+          span.textContent = part;
+          span.title = `${c.title} @ ${c.timestamp}`;
+          span.onclick = () => jump(c.video_id, c.start_sec, c.title, null);
+          answerEl.appendChild(span);
+        } else {
+          answerEl.appendChild(document.createTextNode(part));
+        }
+      });
+
+      if (!result.grounded) {
+        const note = document.createElement("div");
+        note.className = "refusal-note";
+        note.textContent = "The lectures didn't cover this closely enough to summarise, so it won't guess. "
+          + "The timestamps above are still the closest moments found.";
+        answerEl.appendChild(note);
+      }
+    }
+  </script>
+</body>
+
+</html>
