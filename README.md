@@ -1,3 +1,4 @@
+<img width="1280" height="681" alt="PHOTO-2026-08-24-02-39-20" src="https://github.com/user-attachments/assets/d928cb71-c0f9-4740-9f95-0b44b4d565d4" />
 # YT Lecture RAG
 
 Retrieval over a YouTube DSA playlist. A student asks a question in Hinglish or English and
